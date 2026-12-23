@@ -1,3 +1,12 @@
+grx (3.1.1+ev3dev1) trixie; urgency=medium
+
+  * linuxfb: use the controlling terminal when /dev/tty0 is not accessible, so
+    that programs work when their input is redirected.
+  * Find bitmap fonts by the names that they had on stretch, such as Lucida
+    and Helvetica.
+
+ -- Project516 <138796702+Project516@users.noreply.github.com>  Wed, 23 Dec 2026 22:30:00 +0000
+
 grx (3.1.1) stable; urgency=medium
 
   * Fix off-by-two error in grx_get_{width,height}()
