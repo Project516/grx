@@ -2,6 +2,7 @@ grx (3.1.3+ev3dev1) trixie; urgency=medium
 
   * linuxfb: use the controlling terminal when stdin is redirected.
   * Find bitmap fonts by their short names.
+  * Use Helvetica for programs that ask for a sans font, as on stretch.
   * gir1.2-grx-3.0: take over the typelib from libgrx-3.0-2.
 
  -- Project516 <138796702+Project516@users.noreply.github.com>  Fri, 25 Dec 2026 19:14:05 +0000
