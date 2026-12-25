@@ -20,6 +20,7 @@
 
 #include <ft2build.h>
 #include FT_FREETYPE_H
+#include FT_MODULE_H
 #include FT_TYPES_H
 
 #include <grx/error.h>
@@ -40,6 +41,10 @@ FT_Library grx_get_global_freetype_library(GError **err)
                 "Error initializing freetype: %s", get_ft_error_msg(ret));
             return NULL;
         }
+        // Newer versions put the name of the maker in front of the family name.
+        // Older versions do not have this property, so ignore the result.
+        FT_Bool no_long_names = TRUE;
+        FT_Property_Set(library, "pcf", "no-long-family-names", &no_long_names);
         freetype_initalized = TRUE;
     }
     return library;
