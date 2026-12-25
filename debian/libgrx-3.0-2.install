@@ -1,3 +1,2 @@
 usr/lib/*/libgrx-3.0.so.*
-usr/lib/*/girepository-1.0/*.typelib
 debian/20-grx-bitmap-names.conf etc/fonts/conf.d/

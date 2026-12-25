@@ -1,7 +1,7 @@
 cmake_minimum_required (VERSION 3.0)
 cmake_policy(SET CMP0048 NEW)
 
-project ("grx" VERSION 3.1.2 LANGUAGES C)
+project ("grx" VERSION 3.1.3 LANGUAGES C)
 set (ABI_VERSION 2)
 set (GIR_NAME "Grx")
 set (GIR_VERSION "3.0")
@@ -49,7 +49,7 @@ set (TYPELIB_TARGET ${PACKAGE_NAME}-typelib)
 # src goes first for depedency reasons
 add_subdirectory (src)
 
-# add_subdirectory (doc)
+add_subdirectory (doc)
 add_subdirectory (plugins)
 add_subdirectory (tools)
 add_subdirectory (example)

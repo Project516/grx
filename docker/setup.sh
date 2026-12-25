@@ -7,11 +7,11 @@ project="grx"
 script_dir=$(dirname $(readlink -f "${0}"))
 
 case ${1} in
-    armel|armhf)
+    armel)
         arch=${1}
         ;;
     *)
-        echo "Error: Must specify 'armel' or 'armhf'"
+        echo "Error: Must specify 'armel'"
         exit 1
         ;;
 esac
@@ -38,6 +38,7 @@ docker run \
     --volume "$(readlink -f ${build_dir}):/build" \
     --volume "$(pwd):/src" \
     --workdir /build \
+    --user "$(id -u):$(id -g)" \
     --name ${container_name} \
     --env "TERM=${TERM}" \
     --env "DESTDIR=/build/dist" \
@@ -46,6 +47,7 @@ docker run \
     ${image_name} tail
 
 docker exec --tty ${container_name} cmake /src \
+    -DCMAKE_TOOLCHAIN_FILE=/home/compiler/toolchain-${arch}.cmake \
     -DCMAKE_BUILD_TYPE=Debug \
     -DGRX_PLUGIN_GTK3=No \
     -DGRX_ENABLE_DOC=No
